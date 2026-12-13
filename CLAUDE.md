@@ -180,7 +180,7 @@ Ticket numbers below are **post-reset** (see JIRA Integration above).
     applied to remote 2026-09-27
   - ✅ 10.3 Create and revoke invites (KAN-20) — built, SQL + unit + e2e tests pass;
     migration applied to remote 2026-09-27
-  - 🔨 10.5 Invite landing page (KAN-21) — DB function + SQL tests done, migration
+  - ✅ 10.5 Invite landing page (KAN-21) — DB function + SQL tests done, migration
     pushed 2026-10-24; page built 2026-11-14, PR pending. Mockup + decision: https://claude.ai/artifact/2uZpGZhTiCRsHkigYthiSM
   - ⏳ 10.4 Members list and removal (KAN-22)
   - Design: `docs/HOUSEHOLD_SHARING_DESIGN.md` (reviewer summary on Confluence,
