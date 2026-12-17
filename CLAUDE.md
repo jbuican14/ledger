@@ -154,8 +154,45 @@ If JIRA is ever lost again, rebuild it from here.
   `apps/web/src/app/(auth)/invite/[token]/page.tsx` — all five states checked
   in the browser, plus one real end-to-end invite → signup → confirm →
   dashboard (skipped onboarding; link then shows "used"). Lint + tsc clean.
-- Next: open the KAN-21 PR. Still to eyeball from that test: categories not
-  duplicated, invite gone from the owner's pending list. Then KAN-26.
+- 2026-12-13: KAN-21 merged to main (#54, #55, #56). Both `feat/KAN-21-*`
+  branches are fully contained in main and can be deleted.
+- 2026-12-17: `gh` installed and logged in (jbuican14). Plan below agreed.
+
+### Plan (agreed 2026-12-17) — in order
+
+1. **KAN-21 close-out** — 🔨 now
+   - [x] DB check (2026-12-17): invite accepted 2026-11-14 10:37 UTC; member
+         is in the owner's household with role `member`; 0 orphan households;
+         0 duplicate categories. 27 categories = 10 defaults + 17 the owner
+         added. The invite path returns before `create_default_categories`.
+   - [x] UI check (2026-12-17): invite no longer in the owner's pending list
+   - [x] Branches: both `feat/KAN-21-*` were already auto-deleted on merge
+         (the repo has "delete branch on merge" on); local refs pruned
+   - [ ] JIRA KAN-21 → Done
+   - [ ] Optional: delete `KAN-21-fix-triple-auth-check`. It's the pre-reset
+         KAN-21 (PR #9, merged May 2026), with no commits that aren't in main
+   - [x] Marked 10.5 done here and in `docs/HOUSEHOLD_SHARING_DESIGN.md`
+2. **KAN-22 (10.4) members list and removal** — closes Epic 10. Start with SQL
+   tests for `remove_household_member()` (SECURITY DEFINER), then the migration,
+   then the UI.
+3. **Import Assistant** — first agent feature, on the `/import` page (Epic 15).
+   It streams proposed transactions from pasted bank rows. A person approves,
+   edits or rejects each one, and every step records who asked, what the agent
+   proposed (and with which model), and who decided. Start with
+   `docs/IMPORT_ASSISTANT_DESIGN.md` and a JIRA epic. Goal: learn agent skills
+   (streaming, approval, audit trail, working in the open), not only ship.
+
+### Later — automate what we repeat (do it by hand first)
+
+Rule: do a workflow manually at least twice, then turn it into a skill or agent.
+
+- **Skill `/kan-closeout`**: the close-out checklist above (DB checks, JIRA
+  transition, pick-up note, branch cleanup). Candidate after KAN-22 close-out.
+- **Review agent for migrations**: checks every new table follows the
+  grant + RLS template and that SQL tests exist. Candidate after KAN-22.
+- **Import Assistant itself** is the product agent (step 3).
+
+- Previous next step (done): open the KAN-21 PR. KAN-26 stays parked.
 - Confluence: Epic 10 design summary, linked from the header of
   `docs/HOUSEHOLD_SHARING_DESIGN.md`.
   - Parked: unmerged branches to resolve — see Confluence "Ledger — Unmerged branches to resolve (2026-10-01)".
@@ -180,8 +217,8 @@ Ticket numbers below are **post-reset** (see JIRA Integration above).
     applied to remote 2026-09-27
   - ✅ 10.3 Create and revoke invites (KAN-20) — built, SQL + unit + e2e tests pass;
     migration applied to remote 2026-09-27
-  - ✅ 10.5 Invite landing page (KAN-21) — DB function + SQL tests done, migration
-    pushed 2026-10-24; page built 2026-11-14, PR pending. Mockup + decision: https://claude.ai/artifact/2uZpGZhTiCRsHkigYthiSM
+  - ✅ 10.5 Invite landing page (KAN-21) — merged 2026-12-13 (#54–#56);
+    end-to-end invite verified in the DB and UI 2026-12-17. Mockup + decision: https://claude.ai/artifact/2uZpGZhTiCRsHkigYthiSM
   - ⏳ 10.4 Members list and removal (KAN-22)
   - Design: `docs/HOUSEHOLD_SHARING_DESIGN.md` (reviewer summary on Confluence,
     linked from its header — the repo file wins if they disagree)

@@ -1,7 +1,7 @@
 # Epic 10 — Household Sharing: design & refinement
 
 > **Refined:** 2026-09-10
-> **Status:** 10.1 shipped; 10.2 and 10.3 built and tested; 10.4–10.5 not started
+> **Status:** 10.1 shipped; 10.2 and 10.3 built and tested; 10.5 merged 2026-12-13 and verified end to end 2026-12-17; 10.4 not started
 > **Related:** `supabase/migrations/20260908000001_add_household_invites.sql`,
 > `docs/AUTH_PATTERNS.md` (only on the unmerged `feat/google-oauth-shared-handler`
 > branch, commit `6caed9b` — not yet on `main`)
