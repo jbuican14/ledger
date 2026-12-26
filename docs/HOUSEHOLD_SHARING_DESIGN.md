@@ -276,6 +276,14 @@ moves them to a fresh household of their own rather than deleting them.
 5. **Built as an RPC**, `remove_household_member(p_member_id UUID)`
    (SECURITY DEFINER), because it moves `household_id` and `role` and may
    delete from `auth.users`. The accepted invite row stays as history.
+6. **Everyone in the household sees the members list, emails included**
+   (2026-12-26). Only the Remove action is owner-only. **Why:** in a couples
+   household both people already know each other's email, and one list for
+   everyone is simpler to explain. Read through
+   `list_household_members()` (SECURITY DEFINER), because email and
+   confirmation live in `auth.users`, which the client can't read. Status is
+   derived the same way as 10.3: `ACTIVE` (confirmed), `PENDING` (unconfirmed,
+   claimed under 7 days ago), `EXPIRED` (unconfirmed, 7 days or more).
 
 ### 10.5 — Invite landing page and existing-account block
 

@@ -184,7 +184,17 @@ If JIRA is ever lost again, rebuild it from here.
    - [x] Recorded in remote migration history (2026-12-26): `supabase
          migration repair --status applied 20261220000001`. `migration list`
          now shows it in both Local and Remote
-   - [ ] Members list (RPC or view, since emails live in `auth.users`) + UI
+   - [x] Decision 6 (2026-12-26): everyone in the household sees the list,
+         emails included; only Remove is owner-only
+   - [x] SQL tests written: `supabase/tests/list_household_members.sql` (8 cases)
+   - [x] Migration `20261226000001_list_household_members.sql` applied via the
+         SQL editor; all 8 test cases pass (2026-12-26)
+   - [x] `migration repair --status applied 20261226000001` (done by Juti
+         2026-12-26; not re-checked, since `migration list` needs the DB password)
+   - **Stopped here 2026-12-26.** Next: commit the list files, then step 5,
+         the hook (`useHouseholdMembers`: list + remove, following
+         `use-household-invites.ts`), then the Settings UI, then an e2e test.
+   - [ ] Settings UI: members list + owner-only Remove (hook + component)
    - Repetition log (for the `/kan-closeout` skill):
      - Migration applied in the SQL editor → must also be recorded in history
        (`migration list`, then `migration repair --status applied <version>`).
