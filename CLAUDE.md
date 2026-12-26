@@ -160,7 +160,7 @@ If JIRA is ever lost again, rebuild it from here.
 
 ### Plan (agreed 2026-12-17) — in order
 
-1. **KAN-21 close-out** — 🔨 now
+1. **KAN-21 close-out** — ✅ done 2026-12-18 (PR #57)
    - [x] DB check (2026-12-17): invite accepted 2026-11-14 10:37 UTC; member
          is in the owner's household with role `member`; 0 orphan households;
          0 duplicate categories. 27 categories = 10 defaults + 17 the owner
@@ -168,13 +168,29 @@ If JIRA is ever lost again, rebuild it from here.
    - [x] UI check (2026-12-17): invite no longer in the owner's pending list
    - [x] Branches: both `feat/KAN-21-*` were already auto-deleted on merge
          (the repo has "delete branch on merge" on); local refs pruned
-   - [ ] JIRA KAN-21 → Done
+   - [x] JIRA KAN-21 → Done (checked 2026-12-18)
    - [ ] Optional: delete `KAN-21-fix-triple-auth-check`. It's the pre-reset
          KAN-21 (PR #9, merged May 2026), with no commits that aren't in main
    - [x] Marked 10.5 done here and in `docs/HOUSEHOLD_SHARING_DESIGN.md`
-2. **KAN-22 (10.4) members list and removal** — closes Epic 10. Start with SQL
-   tests for `remove_household_member()` (SECURITY DEFINER), then the migration,
-   then the UI.
+2. **KAN-22 (10.4) members list and removal** — 🔨 now, branch
+   `feat/KAN-22-members-removal`. Closes Epic 10.
+   - [x] Decisions recorded (2026-12-20) in `docs/HOUSEHOLD_SHARING_DESIGN.md`
+         10.4: fresh-signup household + onboarding; transactions stay; an
+         unconfirmed member is deleted; no self-removal
+   - [x] SQL tests written: `supabase/tests/remove_household_member.sql`
+         (9 cases). They fail until the migration exists.
+   - [x] Migration `20261220000001_remove_household_member.sql` applied to
+         remote via the SQL editor; all 9 SQL test cases pass (2026-12-26)
+   - [x] Recorded in remote migration history (2026-12-26): `supabase
+         migration repair --status applied 20261220000001`. `migration list`
+         now shows it in both Local and Remote
+   - [ ] Members list (RPC or view, since emails live in `auth.users`) + UI
+   - Repetition log (for the `/kan-closeout` skill):
+     - Migration applied in the SQL editor → must also be recorded in history
+       (`migration list`, then `migration repair --status applied <version>`).
+       Same as KAN-21. The how was never written down until now.
+     - Supabase SQL editor hides `RAISE NOTICE`: "Success. No rows returned"
+       means the tests passed.
 3. **Import Assistant** — first agent feature, on the `/import` page (Epic 15).
    It streams proposed transactions from pasted bank rows. A person approves,
    edits or rejects each one, and every step records who asked, what the agent

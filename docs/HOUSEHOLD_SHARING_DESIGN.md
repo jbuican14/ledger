@@ -253,6 +253,30 @@ moves them to a fresh household of their own rather than deleting them.
 - The last owner cannot be removed or demoted
 - A removed member retains their account and lands in a new empty household
 
+**Decisions (2026-12-20)**
+
+1. **"New empty household" means a fresh-signup household.** It gets the 10
+   default categories and 3 default payment methods, and onboarding runs again
+   (`onboarding_completed = false`), so they name it and pick a currency. The
+   removed person becomes the `owner` of that household. **Why:** the likely
+   case is an ex-partner or a mistaken invite. They need a working app
+   straight away, and this reuses the signup code instead of a new empty state.
+2. **Their past transactions stay with the household.** `user_id` still shows
+   who added them; the removed person loses access through RLS. **Why:** the
+   household owns the shared history, and moving rows would leave gaps in
+   budgets and goals.
+3. **Removing an unconfirmed member (PENDING or EXPIRED) deletes that auth
+   user**, the same rule as EXPIRED in 10.3. They never signed in and have no
+   data, and this avoids making a household for someone who may never confirm.
+   Their confirmation link stops working.
+4. **No self-removal.** Removing yourself is "Leave household" (spec 10.7, a
+   Should, not in this story). Because the caller is always an owner, refusing
+   self-removal also means the last owner can never be removed. Demotion is
+   already impossible from the client: `role` has no UPDATE grant (10.1).
+5. **Built as an RPC**, `remove_household_member(p_member_id UUID)`
+   (SECURITY DEFINER), because it moves `household_id` and `role` and may
+   delete from `auth.users`. The accepted invite row stays as history.
+
 ### 10.5 — Invite landing page and existing-account block
 
 **Why:** the link has to lead somewhere that explains itself.
